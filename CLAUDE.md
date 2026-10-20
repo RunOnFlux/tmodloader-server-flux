@@ -53,3 +53,4 @@ A change to what the image does bumps `VERSION` and gets a line under "Versions"
 - **Backups rotate with a floor**: `backups_to_keep` keeps the newest over a day and over a week.
   Restores are done by the supervisor between generations (`do-restore`), never under the server.
 - **The game's logs are on the install volume** (`flux-logs/`), capped by the watcher.
+- **flux.log is local** (`${FLUX_SERVER_DIR}/flux-logs/flux.log`, 5 MB + one `.1`, on the `ml:` mount), never the synced data volume. `flux_log_migrate` moves an older `flux/flux.log` there once. `entrypoint` creates the dir explicitly. The start-up banner is `flux_banner "<game>"` (container start and every generation); keep its text.

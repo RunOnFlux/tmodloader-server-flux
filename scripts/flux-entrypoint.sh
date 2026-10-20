@@ -37,7 +37,10 @@ FLUX_WARN_MINUTES="${FLUX_WARN_MINUTES:-5}"
 tml() { python3 /opt/flux/fluxtml.py "$@"; }
 
 rm -f "${FLUX_RESTART_MARKER}"
-mkdir -p "${FLUX_SERVER_DIR}" "${FLUX_DATA_DIR}" "${FLUX_STATE_DIR}" "${FLUX_GAME_LOG_DIR}"
+mkdir -p "${FLUX_SERVER_DIR}" "${FLUX_DATA_DIR}" "${FLUX_STATE_DIR}" "${FLUX_GAME_LOG_DIR}" "$(dirname "${FLUX_LOG}")"
+# An older image kept flux.log on the synced data volume: move it here, once.
+flux_log_migrate "${FLUX_STATE_DIR}/flux.log"
+flux_banner "tModLoader"
 # Image 1.0.1 kept the game's logs on the synced data volume: gone, they are on the install now.
 rm -rf "${FLUX_STATE_DIR}/logs" "${FLUX_STATE_DIR}/current.log"
 
@@ -207,6 +210,7 @@ start_generation() {
   [ "${terminating}" = "1" ] && return 2
 
   tml state starting "Loading the mods and the world"
+  flux_banner "tModLoader"
   flux_log "starting tModLoader $(basename "${folder}") (generation ${generation})"
   tail -n 0 -F "${current}" 2>/dev/null &
   tail_pid=$!

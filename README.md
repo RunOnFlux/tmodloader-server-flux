@@ -25,8 +25,8 @@ the image, and a supervisor that:
 
 | Path | Flux mount | What |
 |---|---|---|
-| `/mnt/tml/data` | `g:` (synced) | the tModLoader save directory: `Worlds/` (`.wld` + `.twld`, and their `.bak`), `Mods/` (`enabled.json`, uploaded `.tmod`), `ModConfigs/`, `banlist.txt`, and `flux/` (log, state, settings, mods list, backups) |
-| `/mnt/tml/server` | `ml:server` (local) | the tModLoader build (~170 MB) and the Workshop downloads (Calamity and its music: ~1.1 GB) and the game's console logs (`flux-logs/`, 20 MB each, the newest 10). Downloaded again on a new node |
+| `/mnt/tml/data` | `g:` (synced) | the tModLoader save directory: `Worlds/` (`.wld` + `.twld`, and their `.bak`), `Mods/` (`enabled.json`, uploaded `.tmod`), `ModConfigs/`, `banlist.txt`, and `flux/` (state, settings, mods list, backups) |
+| `/mnt/tml/server` | `ml:server` (local) | the tModLoader build (~170 MB) and the Workshop downloads (Calamity and its music: ~1.1 GB) and the game's console logs (`flux-logs/`, 20 MB each, the newest 10) and our `flux-logs/flux.log` (5 MB, one `.1`). Downloaded again on a new node |
 
 Spec: `g:/mnt/tml/data|ml:server:/mnt/tml/server`.
 
@@ -100,6 +100,7 @@ an exact `TML_VERSION` needs no lookup, and `stable` falls back on the /releases
 
 ## Versions
 
+- **1.0.4** (2026-10-20): flux.log moved off the synced data volume to `flux-logs/flux.log` on the local install volume (5 MB, one `.1` rotated copy; an old one on the data volume is appended there once and deleted); the FluxCloud start-up banner at container start and on every server generation; the scheduled build runs on Mondays and publishes only for an urgent security update or commits the published image does not have.
 - **1.0.3** (2026-10-16): the image applies Ubuntu's pending updates when it is built (`apt-get
   upgrade`), so a rebuild clears what the published image was missing; the base is pinned to the
   digest the build resolved and recorded in `org.opencontainers.image.base.digest`. The scheduled
